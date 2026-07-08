@@ -196,9 +196,13 @@ with tab5:
 
 with tab6:
     st.subheader("6. Finalizar e Enviar")
-    st.session_state.respostas['Budget Estimado'] = st.selectbox("Budget previsto para investimento:",
-                                                                 ["Não definido", "Até R$ 3k", "De R$ 3k a R$ 6k",
-                                                                  "Acima de R$ 6k"], key="p33")
+    
+    # MUDANÇA AQUI: Trocado st.selectbox por st.text_input para deixar o campo aberto
+    st.session_state.respostas['Budget Estimado'] = st.text_input(
+        "Qual é a expectativa ou orçamento previsto para investimento neste projeto?", 
+        placeholder="Ex: Não definido, aberto a propostas, ou informe um valor estimado...",
+        key="p33"
+    )
 
     st.warning("Ao clicar no botão abaixo, os dados serão consolidados diretamente na central comercial da Projetta.")
 
@@ -225,7 +229,9 @@ with tab6:
 
                 st.balloons()
                 st.success(
-                    f"🎯 Excelente! O briefing da '{dados_novos['Empresa']}' foi registrado na sua Planilha Google.")
+                    f"🎯 Excelente! O briefing da '{dados_novos['Empresa']}' foi registrado na sua Planilha Google."
+                )
             except Exception as e:
                 st.error(
-                    f"Configuração do Google Sheets pendente nos Secrets. Código funcionando perfeitamente local! Erro técnico: {e}")
+                    f"Configuração do Google Sheets pendente nos Secrets. Código funcionando perfeitamente local! Erro técnico: {e}"
+                )
