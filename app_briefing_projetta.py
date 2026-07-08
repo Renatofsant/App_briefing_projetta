@@ -10,7 +10,7 @@ st.set_page_config(
     layout="centered"
 )
 
-# Correção de CSS: Contraste perfeito no tema claro e cursor tipo "mãozinha"
+# Correção de CSS: Contraste perfeito e cursor pointer forçado nos dropdowns
 st.markdown("""
     <style>
     /* Forçar fundo branco e textos escuros na estrutura principal */
@@ -18,20 +18,20 @@ st.markdown("""
         background-color: #ffffff !important; 
         color: #0f172a !important; 
     }
-
+    
     /* Garantir visibilidade absoluta das etiquetas (labels) das perguntas */
     label, .stWidgetLabel, p, span { 
         color: #1e293b !important; 
         font-weight: 500 !important; 
     }
-
+    
     /* Estilização dos títulos corporativos */
     h1, h2, h3 { 
         color: #0f172a !important; 
         font-family: Arial, sans-serif; 
         font-weight: 700; 
     }
-
+    
     /* Inputs e Caixas de texto: Fundo claro com bordas elegantes */
     .stTextInput input, .stTextArea textarea, [data-baseweb="select"] div { 
         background-color: #f8fafc !important;
@@ -39,21 +39,40 @@ st.markdown("""
         border: 1px solid #cbd5e1 !important; 
         border-radius: 6px !important; 
     }
-
+    
     /* Efeito de foco nas caixas usando o Dourado da Projetta */
     .stTextInput input:focus, .stTextArea textarea:focus {
         border-color: #c5a880 !important;
         box-shadow: 0 0 0 1px #c5a880 !important;
     }
-
-    /* ADICIONANDO A MÃOZINHA (CURSOR POINTER) nos seletores, dropdowns e botões */
-    div[data-baseweb="select"], .stSelectbox, .stMultiSelect, .stRadio, button, [role="tab"] {
+    
+    /* --- FORÇANDO A MÃOZINHA (CURSOR POINTER) NOS DROPDOWNS --- */
+    /* Alvo 1: A caixa do seletor em si e tudo o que está dentro dela */
+    div[data-baseweb="select"], 
+    div[data-baseweb="select"] *, 
+    .stSelectbox div, 
+    .stMultiSelect div {
         cursor: pointer !important;
     }
-    div[data-baseweb="popover"] *, [data-baseweb="menu"] * {
+    
+    /* Alvo 2: O campo de input invisível que abre o menu ao clique */
+    div[data-baseweb="select"] input {
         cursor: pointer !important;
     }
-
+    
+    /* Alvo 3: As opções que aparecem na lista suspensa (dropdown aberto) */
+    ul[role="listbox"], 
+    li[role="option"], 
+    div[data-baseweb="popover"] *, 
+    div[data-baseweb="menu"] * {
+        cursor: pointer !important;
+    }
+    
+    /* Alvo 4: Botões, Radios e as Abas superiores */
+    .stRadio div, .stRadio label, button, [role="tab"], [role="tab"] * {
+        cursor: pointer !important;
+    }
+    
     /* Customização das abas superiores */
     .stTabs [data-baseweb="tab"] { 
         background-color: #f1f5f9; 
@@ -69,7 +88,7 @@ st.markdown("""
     .stTabs [aria-selected="true"] span {
         color: #c5a880 !important;
     }
-
+    
     /* Detalhe lateral em dourado na assinatura do topo */
     .briefing-header { 
         border-left: 5px solid #c5a880; 
